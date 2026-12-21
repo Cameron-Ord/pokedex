@@ -1,12 +1,13 @@
 import { defineStore } from "pinia";
-import { computed, ref } from "vue";
-import type { Pokemon } from './api_pokemon.ts'
-import type { NamedAPIResourceList } from './api_generics.ts'
 
+import type { api_param } from './internal_types.ts'
+import type { NamedAPIResourceList } from './api_generics.ts'
+import type { AxiosResponse } from 'axios'
+
+import { make_param } from './internal_types'
 import axios from "axios";
 
 export const api_requests = defineStore('api_requests', ()=> {
-
     const url_base: string = "https://pokeapi.co"
 
 	const endpoints = {
@@ -16,24 +17,46 @@ export const api_requests = defineStore('api_requests', ()=> {
         item: "/api/v2/item/",
 	} as const
 
-
-    function endpoint_concatentate(ep: string): string {
+    function endpoint_concatenate(ep: string): string {
         return url_base + ep
     }
 
-	async function request_pokemon_list(_limit: number, _offset: number): Promise<NamedAPIResourceList | null> {
-		try {
-			const resp: T = await axios.get(endpoint_concatentate(endpoints.pokemon), {
-				params: {
-					limit: _limit,
-					offset: _offset
-				} 
-			})
-			return resp['data']
-		} catch (error) {
-			return null
-		}
+    function param_list_to_obj(list: api_param[]): { [key: string]: string | number } {
+        const params: { [key: string]: string | number }  = {}
+        for(let i = 0; i < list.length; i++){
+            const name: string = list[i].name
+            const value: string | number = list[i].value
+            params[name] = value
+        }
+        return params
+    }
+
+    async function get_request(list: api_param[], endpoint: string): Promise<AxiosResponse | null> {
+        const params = param_list_to_obj(list)
+        try {
+            return axios.get(endpoint_concatenate(endpoint), { params })
+        } catch (err) {
+            return null
+        }
+    }
+
+    async function request_pokemon_count(): Promise<number | null> {
+        const param_list: api_param[] = [make_param("limit", 1)]
+        const resp: AxiosResponse | null = await get_request(param_list, endpoints.pokemon)
+        if(!resp){
+            return null
+        }
+        const resp_data: NamedAPIResourceList = resp.data
+        return resp_data.count
+    }
+
+	async function request_pokemon_list(list: api_param[]): Promise<NamedAPIResourceList | null> {
+        const resp: AxiosResponse | null = await get_request(list, endpoints.pokemon)
+        if(!resp){
+            return null
+        }
+        return resp.data
 	}
 
-	return { request_pokemon_list }
+	return { request_pokemon_count, request_pokemon_list }
 })
