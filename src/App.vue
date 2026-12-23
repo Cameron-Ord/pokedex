@@ -1,23 +1,12 @@
 <script setup lang="ts">
 
-import { api_requests } from './requests'
-import { make_param } from './internal_types'
 import { onMounted } from 'vue'
+import { pokemon_data } from './pokemon_data'
 
-import type { NamedAPIResourceList } from './api_generics'
-
-const requests = api_requests()
+const pd = pokemon_data()
 
 onMounted(async()=>{
-    const n: number | null = await requests.request_pokemon_count()
-    if(!n){
-        return
-    }
-    
-    const pokemon: NamedAPIResourceList | null = await requests.request_pokemon_list([make_param("limit", n)])
-    if(!pokemon) {
-        return
-    }
+    await pd.check_init(pd.initialize(0, 4))
 })
 
 </script>

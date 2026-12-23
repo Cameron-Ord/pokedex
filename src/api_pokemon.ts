@@ -39,8 +39,8 @@ export interface PokemonMoveVersion {
 }
 
 export interface PokemonMove {
-	move: NamedAPIResouce
-	version_group_details: PokemonMokeVersion[]	
+	move: NamedAPIResource
+	version_group_details: PokemonMoveVersion[]	
 }
 
 // Types
