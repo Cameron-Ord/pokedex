@@ -22,7 +22,7 @@ export const pokemon_data = defineStore('pokemon_data', ()=> {
     let dex_window_size: number = 0;
     let dex_size: number = 0;
 
-    const data_needs_needs_update: Ref<boolean> = ref(false)
+    //const data_needs_needs_update: Ref<boolean> = ref(false)
     //const pokemon_data_cached: Map<string, Pokemon> = new Map([])
     const pokemon_data_window: Ref<Pokemon[]> = ref([])
 
@@ -69,7 +69,6 @@ export const pokemon_data = defineStore('pokemon_data', ()=> {
         if(!await pokemon_data_fill_from_position()) {
             return false
         }
- 
         return true
     }
 
@@ -105,7 +104,7 @@ export const pokemon_data = defineStore('pokemon_data', ()=> {
         dex_position += 1
     }
 
-    function get_pokemon_data(): Pokemon[] {
+    function get_pokemon_data(): readonly Pokemon[] {
         return pokemon_data_window.value
     }
 
