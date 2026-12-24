@@ -7,13 +7,19 @@ import { pokemon_data } from './pokemon_data'
 const pd = pokemon_data()
 
 onMounted(async()=>{
-    console.log(await pd.check_init(pd.initialize(0, 16)))
+    pd.check_init(pd.initialize(0, 8))
 })
 
 </script>
 
 <template>
-    <div>
+    <div class="grid main">
         <PokeCards />
     </div>
 </template>
+
+<style lang="css"> 
+#app{
+    min-height: 100vh;
+}
+</style>

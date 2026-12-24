@@ -4,6 +4,7 @@
 body {
     margin: 0px;
     padding: 0px;
+    min-height: 100vh;
 }
 
 h1,h2,h3,h4 { 
@@ -14,4 +15,33 @@ h1,h2,h3,h4 {
 p, img {
     margin: 0px;
     padding: 0px;
+}
+
+.main {
+    min-height: 100vh;
+}
+
+.grid {
+    display:grid;
+    row-gap: 10px;
+    column-gap: 10px;
+}
+
+.grid_templ_col{
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+
+.centered {
+    justify-items: center;
+    align-items: center
+}
+
+.max_width {
+    width: 100%;
+}
+
+.poke_image {
+    display: block;
+    width: 90%;
+    height: auto;
+    max-width: 128px;
 }

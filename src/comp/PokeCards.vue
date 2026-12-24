@@ -11,9 +11,10 @@ const list: ComputedRef<readonly Pokemon[]> = computed(()=>pd.get_pokemon_data()
 </script>
 
 <template>
-    <div>
-        <div v-for="item in list">
-            <img :src="item.sprites.front_default" alt="pokemon sprite">
+    <div class="grid centered grid_templ_col">
+        <div v-for="item in list" class="grid centered">
+            <img :src="item.sprites.front_default" class="poke_image" alt="pokemon sprite">
+            <p>{{ item.name }}</p>
         </div>
     </div>
 </template>
